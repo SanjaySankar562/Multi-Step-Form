@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Form</title>
+</head>
+
+<body>
+    <main class="main">
+        <div class="nav-bar">
+            <nav>
+                <div>
+                    <button class="active">1</button>
+                    <div class="step-text">
+                        <span>Step 1</span>
+                        <h3>Your Info</h3>
+                    </div>
+                </div>
+                <div>
+                    <button class="">2</button>
+                    <div class="step-text">
+                        <span>Step 2</span>
+                        <h3>select plan</h3>
+                    </div>
+                </div>
+                <div>
+                    <button class="">3</button>
+                    <div class="step-text">
+                        <span>Step 3</span>
+                        <h3>add-ons</h3>
+                    </div>
+                </div>
+                <div>
+                    <button class="">4</button>
+                    <div class="step-text">
+                        <span>Step 4</span>
+                        <h3>summary</h3>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <div class="content">
+            <div class="step active" id="step-1">
+                <h2>Personal info</h2>
+                <p>Please provide your name, email address, and phone number</p>
+                <form>
+                    <div class="label-row">
+                        <label for="name">Name</label>
+                        <span class="error-msg"></span>
+                    </div>
+                    <input type="text" name="userName" id="name" placeholder="Stephen king">
+
+                    <div class="label-row">
+                        <label for="email">email address</label>
+                        <span class="error-msg"></span>
+                    </div>
+                    <input type="email" name="email" id="email" placeholder="samplemail123@gmail.com">
+
+                    <div class="label-row">
+                        <label for="tel">phone number</label>
+                        <span class="error-msg"></span>
+                    </div>
+                    <input type="tel" name="phone" id="tel" placeholder="+91 98765 43210">
+                </form>
+            </div>
+
+            <div class="step" id="step-2">
+                <h2>Select your plan</h2>
+                <p>You have the option of monthly or yearly billing.</p>
+                <div class="plans-container">
+                    <div class="plan_card" data-plan="Arcade" data-monthly="9" data-yearly="90">
+                        <img src="assets/images/icon-arcade.svg" alt="arcade">
+                        <h3>Arcade</h3>
+                        <p class="plan-price">$9/mo</p>
+                        <span class="yearly-note">2 months free</span>
+                    </div>
+                    <div class="plan_card" data-plan="advanced" data-monthly="12" data-yearly="120">
+                        <img src="assets/images/icon-advanced.svg" alt="advanced">
+                        <h3>advanced</h3>
+                        <p class="plan-price">$12/mo</p>
+                        <span class="yearly-note">2 months free</span>
+                    </div>
+                    <div class="plan_card" data-plan="pro" data-monthly="15" data-yearly="150">
+                        <img src="assets/images/icon-pro.svg" alt="pro">
+                        <h3>Pro</h3>
+                        <p class="plan-price">$15/mo</p>
+                        <span class="yearly-note">2 months free</span>
+                    </div>
+                </div>
+                
+                <span class="error-msg" id="plan-error"></span>
+                <div class="billing-toggle">
+                    <span>Monthly</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="billing-toggle-input" />
+                        <span class="slider"></span>
+                    </label>
+                    <span>Yearly</span>
+                </div>
+            </div>
+
+            <div class="step" id="step-3">
+                <h2>Pick add-ons</h2>
+                <p>Add-ons help enhance your gaming experience.</p>
+                <form action="">
+
+                    <div class="addon_card" data-name="Online service" data-monthly="1" data-yearly="10">
+                        <input type="checkbox" id="addon-online">
+                        <div class="addon-info">
+                            <label for="addon-online">Online service</label>
+                            <p>Access to multiplayer games</p>
+                        </div>
+                        <h4 class="addon-price">+$1/mo</h4>
+                    </div>
+
+                    <div class="addon_card" data-name="Larger storage" data-monthly="2" data-yearly="20">
+                        <input type="checkbox" id="addon-storage">
+                        <div class="addon-info">
+                            <label for="addon-storage">Larger storage</label>
+                            <p>Extra 1TB of cloud save</p>
+                        </div>
+                        <h4 class="addon-price">+$2/mo</h4>
+                    </div>
+
+                    <div class="addon_card" data-name="Customizable profile" data-monthly="2" data-yearly="20">
+                        <input type="checkbox" id="addon-profile">
+                        <div class="addon-info">
+                            <label for="addon-profile">Customizable profile</label>
+                            <p>Custom theme on your profile</p>
+                        </div>
+                        <h4 class="addon-price">+$2/mo</h4>
+                    </div>
+                </form>
+            </div>
+
+
+            <div class="step" id="step-4">
+                <h2>Finishing up</h2>
+                <p>Double-check everything looks OK before confirming.</p>
+                <div class="summary-box">
+                    <div class="summary-row">
+                        <div>
+                            <h4 id="summary-plan-name">Arcade (Monthly)</h4>
+                            <button type="button" id="change-plan-btn">Change</button>
+                        </div>
+                        <h4 id="summary-plan-price">$9/mo</h4>
+                    </div>
+
+                    <div id="summary-addons"></div>
+                </div>
+                <div class="summary-total">
+                    <span id="summary-total-label">Total (per month)</span>
+                    <h3 id="summary-total-price">+$12/mo</h3>
+                </div>
+            </div>
+
+            <div class="step" id="step-5">
+                <img src="assets/images/icon-thank-you.svg" alt="thankyou">
+                <h2>Thank You!</h2>
+                <p>Thanks for confirming your subscription! We hope you have fun using our platform. If you ever need
+                    support,
+                    please feel free to email us at support@loremgaming.com.</p>
+            </div>
+
+            <div class="nav-btn">
+                <button id="back-button">Go Back</button>
+                <button id="next-button">Next Step</button>
+            </div>
+        </div>
+    </main>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
